@@ -1,113 +1,66 @@
-# GitHub Commit Bot
+# Graph-Beauty
 
-Generate Organic™ GitHub activity
-<br>_My most insidious idea yet_
+An experimental, lightweight source-code formatter for COBOL, focused on improving the readability and consistency of legacy codebases.
 
-<br>
+## Overview
 
-<p align="center">
-  <img width="90%" src="./the-dream.png" alt="The Contribution Dream">
-</p>
+Graph-Beauty aims to provide a simple, dependency-light solution for formatting COBOL source files without modifying their underlying program logic.
 
-<br>
+The project focuses on traditional fixed-format COBOL while exploring compatibility with modern free-format implementations.
 
-Once a day (if my laptop is open),
-<br>commit-bot adds today's line:
+## Planned features
 
-```
-Commit: Wed Sep 25 22:00:00 EDT 2019
-```
+- Automatic indentation and alignment.
+- Fixed-format and free-format support.
+- Preservation of comments and string literals.
+- Standardization of reserved keywords.
+- Configurable formatting rules.
+- Batch processing of `.cob`, `.cbl` and `.cpy` files.
+- Command-line interface.
+- Linux and Docker support.
 
-This is a Bash script
-<br>designed to be run locally
-<br>(i.e. on _your_ machine)
+## Formatting example
 
-<br><br>
+**Input:**
 
-> But [@theshteves](https://github.com/theshteves),
-> <br>I want this to run every day
-
-_Oh hush_
-
-Nobody commits every day
-<br>Is that what you want?
-<br>🚫 Sorry, not today
-
-We're looking for a more realistic distribution of activity throughout the year
-
-<br><br>
-
-## Getting Started
-
-> If you're on Windows™,
-> <br>[setup the Windows Subsystem for Linux](https://docs.microsoft.com/en-us/windows/wsl/install-win10)
-
-[Install `git` if `git --version` errors out](https://github.com/git-guides/install-git)
-
-<br>
-
-1. Open your command-line
-<br>& navigate to whatever folder you prefer
-
-2. [Fork this project](https://docs.github.com/en/free-pro-team@latest/github/getting-started-with-github/fork-a-repo) on GitHub
-
-2. Download your new copy of this project
-
-```shell
-git clone https://github.com/<your-github-username>/commit-bot.git
+```cobol
+       identification division.
+       program-id. example.
+       procedure division.
+       display "Hello, World!".
+       stop run.
 ```
 
-**Don't forget to include your username**
+**Expected output:**
 
-3. Test run the script
-<br>in case you need to fix permissions issues
+```cobol
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. EXAMPLE.
 
-```shell
-/bin/bash ./commit-bot/bot.sh
+       PROCEDURE DIVISION.
+           DISPLAY "Hello, World!".
+           STOP RUN.
 ```
 
-4. [Open your crontab](https://www.howtogeek.com/101288/how-to-schedule-tasks-on-linux-an-introduction-to-crontab-files/) to set a trigger
+## Development roadmap
 
-```shell
-crontab -e
-```
+- [ ] Source-code tokenizer.
+- [ ] Fixed-format parser.
+- [ ] Indentation engine.
+- [ ] Keyword normalization.
+- [ ] Copybook support.
+- [ ] Configurable formatting profiles.
+- [ ] Command-line interface.
+- [ ] Automated regression tests.
 
-> NOTE:
-> <br>If this makes your screen almost blank
-> <br>with no toolbar of keys to navigate,
-> <br>you've probably entered the text editor Vim
-> <br>
-> <br>Remember, press "i" to start [i]nserting text
-> <br>
-> <br>When you're finished,
-> <br>press "Esc" repeatedly until nothing happens
-> <br>
-> <br>Then type ":wq" to save & quit
-> <br>or ":q!" to quit without saving
+## Project status
 
-5. Add this line to [schedule every 10pm or whenever](https://crontab.guru/#0_22_*_*_*)
+Early experimental development. The COBOL formatting engine is not yet implemented. The repository currently contains automated repository-maintenance infrastructure inherited from its upstream project.
 
-```shell
-0 22 * * * /bin/bash /<full-path-to-your-folder>/commit-bot/bot.sh
-```
+## Contributing
 
-**Do not forget to include the correct folder path**
+Suggestions concerning COBOL dialects, formatting conventions and legacy source-code compatibility are welcome.
 
-> NOTE:
-> <br>Make sure you save your changes
-> <br>on your way out!
->
-> To verify your cron installation:
->
-> ```shell
-> crontab -l
-> ```
->
-> that should print the same line
-> <br>we just saved to your crontab
->
-> Now, to celebrate, test your script 🎉
->
-> ```shell
-> /bin/bash /<full-path-to-your-folder>/commit-bot/bot.sh
-> ```
+## License
+
+See the [LICENSE](LICENSE) file for licensing information.
